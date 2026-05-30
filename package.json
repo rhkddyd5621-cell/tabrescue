@@ -1,0 +1,12 @@
+{
+  "name": "tabrescue",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Rescue and convert lost OneTab tab exports to portable formats — 100% client-side, nothing uploaded.",
+  "scripts": {
+    "test": "node --test",
+    "serve": "node server.mjs"
+  },
+  "license": "MIT"
+}

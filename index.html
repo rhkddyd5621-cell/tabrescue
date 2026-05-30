@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TabRescue — Recover & export your lost OneTab tabs (free, private)</title>
+    <meta
+      name="description"
+      content="Lost your OneTab tabs after a browser update or reset? Paste your OneTab export to recover, de-duplicate, and export them as browser bookmarks (HTML), Markdown, or CSV. 100% in your browser — nothing is uploaded."
+    />
+    <style>
+      :root {
+        --bg: #0f1115;
+        --panel: #171a21;
+        --line: #262b36;
+        --fg: #e7ebf3;
+        --muted: #9aa4b2;
+        --accent: #4f8cff;
+        --ok: #2ecc71;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font: 16px/1.55 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--fg);
+      }
+      header, main, footer { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+      header { padding-top: 40px; }
+      h1 { font-size: 2rem; margin: 0 0 6px; }
+      .tagline { color: var(--muted); margin: 0 0 18px; }
+      .trust {
+        display: inline-flex; gap: 8px; align-items: center;
+        background: rgba(46, 204, 113, 0.12); color: var(--ok);
+        border: 1px solid rgba(46, 204, 113, 0.35);
+        padding: 6px 12px; border-radius: 999px; font-size: 0.85rem; font-weight: 600;
+      }
+      .panel {
+        background: var(--panel); border: 1px solid var(--line);
+        border-radius: 12px; padding: 18px; margin: 18px 0;
+      }
+      label.step { display: block; font-weight: 600; margin-bottom: 8px; }
+      textarea {
+        width: 100%; min-height: 180px; resize: vertical;
+        background: #0c0e12; color: var(--fg);
+        border: 1px solid var(--line); border-radius: 8px; padding: 12px;
+        font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+      textarea.drag { border-color: var(--accent); }
+      .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 12px; }
+      button {
+        background: var(--accent); color: #fff; border: 0; border-radius: 8px;
+        padding: 10px 16px; font-weight: 600; cursor: pointer;
+      }
+      button.secondary { background: #222836; color: var(--fg); border: 1px solid var(--line); }
+      button:disabled { opacity: 0.45; cursor: not-allowed; }
+      .muted { color: var(--muted); font-size: 0.9rem; }
+      .status { margin-top: 10px; min-height: 1.2em; font-size: 0.9rem; }
+      .status.err { color: #ff6b6b; }
+      .status.ok { color: var(--ok); }
+      .group { border: 1px solid var(--line); border-radius: 8px; margin: 10px 0; overflow: hidden; }
+      .group > .ghead { background: #11141a; padding: 8px 12px; font-weight: 600; font-size: 0.9rem; }
+      .group ul { margin: 0; padding: 8px 12px 12px 28px; }
+      .group li { font-size: 0.88rem; }
+      .group a { color: var(--accent); text-decoration: none; word-break: break-all; }
+      .exports { display: none; }
+      .exports.visible { display: block; }
+      .walk h2 { font-size: 1.25rem; margin-top: 28px; }
+      .walk ol { padding-left: 22px; }
+      footer { color: var(--muted); font-size: 0.85rem; padding: 30px 20px 50px; }
+      code { background: #0c0e12; padding: 1px 6px; border-radius: 5px; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>TabRescue</h1>
+      <p class="tagline">Recover, de-duplicate, and export your lost OneTab tabs — to browser bookmarks, Markdown, or CSV.</p>
+      <span class="trust">🔒 100% in your browser. Nothing is uploaded.</span>
+    </header>
+
+    <main>
+      <section class="panel">
+        <label class="step" for="input">1 — Paste your OneTab export (or drop a <code>.txt</code> file)</label>
+        <p class="muted" style="margin-top:0">
+          In OneTab: click the menu → <em>Export / Import URLs</em> → copy everything in the box → paste it below.
+        </p>
+        <textarea id="input" placeholder="https://example.com | Example Domain&#10;https://news.ycombinator.com | Hacker News&#10;&#10;https://github.com | GitHub"></textarea>
+        <input id="file" type="file" accept=".txt,text/plain" hidden />
+        <div class="row">
+          <button id="parse">Recover tabs</button>
+          <button id="pick-file" class="secondary" type="button">Load .txt file…</button>
+          <label class="muted"><input id="dedupe" type="checkbox" checked /> Remove duplicate URLs</label>
+        </div>
+        <div id="status" class="status" aria-live="polite"></div>
+      </section>
+
+      <section class="panel" id="result" hidden>
+        <label class="step">2 — Preview</label>
+        <div id="preview"></div>
+        <div class="exports" id="exports">
+          <label class="step" style="margin-top:16px">3 — Export</label>
+          <div class="row">
+            <button data-export="html">⬇ Browser bookmarks (.html)</button>
+            <button data-export="md" class="secondary">⬇ Markdown (.md)</button>
+            <button data-export="csv" class="secondary">⬇ CSV (.csv)</button>
+          </div>
+          <p class="muted">The <strong>.html</strong> file imports into Chrome, Edge, Firefox, Safari, Brave via their Bookmark Manager → Import.</p>
+        </div>
+      </section>
+
+      <section class="walk">
+        <h2>I lost all my OneTab tabs — what do I do?</h2>
+        <ol>
+          <li>Do <strong>not</strong> uninstall/reinstall OneTab or clear browser data — that can erase what's left.</li>
+          <li>Open OneTab → menu → <em>Export / Import URLs</em>. If your tabs still show there, copy the whole box.</li>
+          <li>Paste it into TabRescue above and click <em>Recover tabs</em>. Everything is parsed locally; your URLs never leave your device.</li>
+          <li>Export to <strong>browser bookmarks (.html)</strong> and import it into your browser as a permanent backup, or to Markdown/CSV for your notes.</li>
+        </ol>
+        <p class="muted">
+          TabRescue is free and open source. It cannot recover tabs that OneTab itself has already deleted from its storage — but if they appear in the export box, this tool will rescue them.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      TabRescue · free &amp; open source · runs entirely in your browser, no account, no upload.
+    </footer>
+
+    <script type="module" src="src/main.js"></script>
+  </body>
+</html>
