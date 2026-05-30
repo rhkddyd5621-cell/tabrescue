@@ -10,7 +10,7 @@ people who are *already asking* for exactly this, instead of building an audienc
 
 - **GitHub Pages (recommended):** run `gh auth login`, then push this repo and enable Pages on the `main` branch root. Static site, no build step. (Claude can do repo-create + push + Pages enable once you're logged in.)
 - **Netlify Drop (no account needed to test):** drag the `tabrescue` folder onto `https://app.netlify.com/drop` → instant live URL.
-- After deploy: set the live URL in `index.html`'s `og:url`/canonical, and put it in the GitHub repo's "Website" field.
+- **LIVE:** https://rhkddyd5621-cell.github.io/tabrescue/ · repo: https://github.com/rhkddyd5621-cell/tabrescue (og:url/canonical/homepage already set).
 
 ---
 
@@ -40,13 +40,13 @@ people who are *already asking* for exactly this, instead of building an audienc
 ## 3. Reply templates (helpful-first, disclosed — edit per thread)
 
 **A. "OneTab deleted all my tabs after an update" (Reddit/forum)**
-> That's brutal — first, don't reinstall OneTab or clear browsing data, that can wipe what's left. Open OneTab → menu → *Export / Import URLs*; if your tabs still show in that box, copy everything. You can paste it into a free open-source tool I built, TabRescue ([URL]), which de-dupes them and exports a browser-bookmark `.html` you can import as a permanent backup (it runs 100% in your browser, nothing is uploaded). Full disclosure, it's mine — happy to help if the export box is empty too.
+> That's brutal — first, don't reinstall OneTab or clear browsing data, that can wipe what's left. Open OneTab → menu → *Export / Import URLs*; if your tabs still show in that box, copy everything. You can paste it into a free open-source tool I built, TabRescue (https://rhkddyd5621-cell.github.io/tabrescue/), which de-dupes them and exports a browser-bookmark `.html` you can import as a permanent backup (it runs 100% in your browser, nothing is uploaded). Full disclosure, it's mine — happy to help if the export box is empty too.
 
 **B. "How do I export OneTab with my groups intact?" (Quora/forum)**
-> OneTab's text export keeps your groups (they're separated by blank lines). If you want them as real browser bookmark folders, paste that export into TabRescue ([URL]) and export the `.html` — each OneTab group becomes a bookmark folder importable by Chrome/Edge/Firefox/Safari. Free, open source, client-side. (I made it.)
+> OneTab's text export keeps your groups (they're separated by blank lines). If you want them as real browser bookmark folders, paste that export into TabRescue (https://rhkddyd5621-cell.github.io/tabrescue/) and export the `.html` — each OneTab group becomes a bookmark folder importable by Chrome/Edge/Firefox/Safari. Free, open source, client-side. (I made it.)
 
 **C. "Is there a way to turn OneTab into Markdown / a list?" (Reddit r/Notion, r/ObsidianMD)**
-> Yeah — paste your OneTab export into TabRescue ([URL]) and hit export → Markdown; you get grouped `- [title](url)` lists you can drop straight into Notion/Obsidian. CSV too. Runs locally, nothing uploaded. (Disclosure: it's my free tool.)
+> Yeah — paste your OneTab export into TabRescue (https://rhkddyd5621-cell.github.io/tabrescue/) and hit export → Markdown; you get grouped `- [title](url)` lists you can drop straight into Notion/Obsidian. CSV too. Runs locally, nothing uploaded. (Disclosure: it's my free tool.)
 
 **D. GitHub issue/discussion on OneTab-related repos**
 > For anyone landing here after losing tabs: TabRescue ([URL] / repo) recovers + de-dupes a OneTab export into HTML bookmarks / Markdown / CSV, fully client-side. Open source, contributions welcome.
